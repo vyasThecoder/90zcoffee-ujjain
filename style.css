@@ -1,0 +1,21 @@
+body {
+  font-family: Arial, sans-serif;
+  scroll-behavior: smooth;
+  background: black;
+}
+
+.hero-bg {
+  background:
+    linear-gradient(to right, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.5)),
+    url("https://images.unsplash.com/photo-1521017432531-fbd92d768814?q=80&w=1200&auto=format&fit=crop");
+  background-size: cover;
+  background-position: center;
+}
+
+.menu-card:hover {
+  transform: translateY(-10px);
+}
+
+.gallery-img:hover {
+  transform: scale(1.08);
+}
