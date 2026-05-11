@@ -63,8 +63,6 @@ const menuItems = [
   { name: "Burcizza", price: "₹100" },
 ];
 
-const menuContainer = document.getElementById("menuContainer");
-
 const popularItems = [
   "Peri Peri Fries",
   "White Sauce Pasta",
@@ -73,6 +71,14 @@ const popularItems = [
   "Paneer Burger",
   "Cheese Blanket Pizza",
 ];
+
+const galleryImages = [
+  "https://images.unsplash.com/photo-1528605248644-14dd04022da1?q=80&w=1200&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=1200&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=1200&auto=format&fit=crop",
+];
+
+const menuContainer = document.getElementById("menuContainer");
 
 const popularMenuContainer = document.getElementById("popularMenuContainer");
 
@@ -103,13 +109,29 @@ menuItems.forEach((item) => {
   }
 });
 
-const exploreMenuBtn = document.getElementById("exploreMenuBtn");
+const gallerySection = document.getElementById("gallerySection");
+
+galleryImages.forEach((image) => {
+  gallerySection.innerHTML += `
+   <div class="overflow-hidden rounded-[30px]">
+          <img
+            src="${image}"
+            class="gallery-img duration-500 h-[350px] w-full object-cover"
+            alt="Gallery"
+          />
+        </div>
+  `;
+});
+
+const exploreMenuBtn = document.querySelectorAll(".exploreMenuBtn");
 const fullMenuSection = document.getElementById("fullMenuSection");
 const closeMenuBtn = document.getElementById("closeMenuBtn");
 
-exploreMenuBtn.addEventListener("click", () => {
-  fullMenuSection.classList.remove("hidden");
-  document.body.style.overflow = "hidden";
+exploreMenuBtn.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    fullMenuSection.classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+  });
 });
 
 closeMenuBtn.addEventListener("click", () => {
